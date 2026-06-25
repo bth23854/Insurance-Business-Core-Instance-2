@@ -1,0 +1,36 @@
+import { Router } from "express";
+import { healthRouter } from "./health.js";
+import { authRouter } from "./auth.js";
+import { usersRouter } from "./users.js";
+import { blogRouter } from "./blog.js";
+import { podcastsRouter } from "./podcasts.js";
+import { forumsRouter } from "./forums.js";
+import { chatRouter } from "./chat.js";
+import { promotionsRouter } from "./promotions.js";
+import { notificationsRouter } from "./notifications.js";
+import { newslettersRouter } from "./newsletters.js";
+import { insuranceRouter } from "./insurance.js";
+import { companiesRouter } from "./companies.js";
+import { formationsRouter } from "./formations.js";
+import { brokersRouter } from "./brokers.js";
+import { documentsRouter } from "./documents.js";
+import { subscriptionsRouter } from "./subscriptions.js";
+
+export const router = Router();
+
+router.use(healthRouter);
+router.use("/auth", authRouter);
+router.use("/users", usersRouter);
+router.use("/blog", blogRouter);
+router.use("/podcasts", podcastsRouter);
+router.use("/forums", forumsRouter);
+router.use("/chat", chatRouter);
+router.use("/promotions", promotionsRouter);
+router.use("/notifications", notificationsRouter);
+router.use("/newsletters", newslettersRouter);
+router.use("/insurance", insuranceRouter);
+router.use("/companies", companiesRouter);
+router.use("/formations", formationsRouter);
+router.use("/brokers", brokersRouter);
+router.use("/documents", documentsRouter);
+router.use("/subscriptions", subscriptionsRouter);

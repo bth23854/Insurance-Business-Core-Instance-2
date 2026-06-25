@@ -1,0 +1,125 @@
+openapi: "3.0.3"
+info:
+  title: InsuranceCoreAPI
+  version: "1.0.0"
+  description: API REST InsuranceCore Cameroun
+
+servers:
+  - url: /api
+    description: API serveur
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        role: { type: string }
+        firstName: { type: string, nullable: true }
+        lastName: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+
+    BlogPost:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        content: { type: string, nullable: true }
+        excerpt: { type: string, nullable: true }
+        category: { type: string, nullable: true }
+        published: { type: boolean }
+        views: { type: integer }
+        createdAt: { type: string, format: date-time }
+
+    InsuranceProduct:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        type: { type: string, nullable: true }
+        description: { type: string, nullable: true }
+        coverage: { type: string, nullable: true }
+        priceMonthly: { type: string, nullable: true }
+        active: { type: boolean }
+
+paths:
+  /healthz:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: OK
+
+  /auth/register:
+    post:
+      summary: Inscription
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+                role: { type: string }
+                firstName: { type: string }
+                lastName: { type: string }
+      responses:
+        "201":
+          description: Créé
+
+  /auth/login:
+    post:
+      summary: Connexion
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "200":
+          description: OK
+
+  /blog:
+    get:
+      summary: Articles publiés
+      security: []
+      responses:
+        "200":
+          description: Liste des articles
+
+  /insurance:
+    get:
+      summary: Produits d'assurance
+      security: []
+      responses:
+        "200":
+          description: Liste des produits
+
+  /promotions:
+    get:
+      summary: Promotions actives
+      security: []
+      responses:
+        "200":
+          description: Liste des promotions
